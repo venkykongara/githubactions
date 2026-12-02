@@ -1,0 +1,36 @@
+
+name: Hello World Workflow
+
+# Trigger the workflow
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+# Define jobs
+jobs:
+  hello-world:
+    name: Hello World Job
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Print Hello World
+      - name: Print Hello World
+        run: echo "Hello World! Welcome to GitHub Actions."
+
+      # Step 3: Display current date
+      - name: Display Date
+        run: date
+
+      # Step 4: Display runner information
+      - name: Runner Information
+        run: |
+          echo "Running on GitHub Actions"
+          echo "Operating System: Ubuntu"
+          echo "Workflow completed successfully!"
